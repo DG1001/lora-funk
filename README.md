@@ -2,8 +2,17 @@
 
 Sprechfunk-Experiment ohne Internet und Mobilfunk, mit alten Heltec-LoRa-Boards und Android-Handys:
 
-```
-Sprache → Text (Handy A) → Bluetooth → Heltec A ~~ LoRa ~~ Heltec B → Bluetooth → Text → Sprache (Handy B)
+```mermaid
+flowchart LR
+    subgraph A["Sender"]
+        direction TB
+        S1["Handy A<br/>Sprache → Text"] -->|Bluetooth| H1["Heltec A<br/>Meshtastic"]
+    end
+    subgraph B["Empfänger"]
+        direction TB
+        H2["Heltec B<br/>Meshtastic"] -->|Bluetooth| S2["Handy B<br/>Text → Sprache"]
+    end
+    A -. "LoRa 433 MHz, nur Text" .-> B
 ```
 
 Über Funk geht nur Text, keine Tonaufnahme. Auf den Boards läuft [Meshtastic](https://meshtastic.org), die App in diesem Repo übernimmt Spracherkennung, Versand und Vorlesen.
@@ -21,6 +30,37 @@ Sprache → Text (Handy A) → Bluetooth → Heltec A ~~ LoRa ~~ Heltec B → Bl
 - **Texteingabe** ganz ohne Mikrofon.
 - **Vorlesen aus:** Nur Text, im Hintergrund als lautlose Benachrichtigung.
 - **Zustellstatus** pro Nachricht, automatisches Wiederverbinden, lange Texte werden aufgeteilt.
+
+## Ablauf einer Nachricht
+
+So läuft eine Nachricht an ein bestimmtes Board. Der Rückweg funktioniert genauso.
+
+```mermaid
+sequenceDiagram
+    actor A as Person A
+    participant HA as Handy A
+    participant BA as Heltec A
+    participant BB as Heltec B
+    participant HB as Handy B
+    actor B as Person B
+    A->>HA: Taste halten und sprechen
+    HA->>HA: Sprache in Text (offline)
+    opt „Erst prüfen“ ist an
+        A->>HA: Text korrigieren, „Senden“ tippen
+    end
+    HA->>BA: Text per Bluetooth
+    Note over HA: Status „gesendet“
+    BA->>BB: Text per LoRa
+    BB-->>BA: Bestätigung per LoRa
+    BA-->>HA: Bestätigung per Bluetooth
+    Note over HA: Status „zugestellt“
+    BB->>HB: Text per Bluetooth
+    alt „Vorlesen“ ist an
+        HB->>B: Text wird vorgelesen
+    else „Vorlesen“ ist aus
+        HB->>B: nur Text
+    end
+```
 
 ## Hardware
 
