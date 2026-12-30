@@ -125,11 +125,25 @@ Fürs Vorlesen muss eine deutsche Offline-Stimme installiert sein (Einstellungen
 | zugestellt | das Zielboard hat bestätigt |
 | Zustellung unklar | Bluetooth brach nach dem Senden ab |
 
+## Verschlüsselung
+
+Um die Verschlüsselung kümmert sich Meshtastic auf den Boards. Es kommt darauf an, wer als Empfänger gewählt ist:
+
+| Empfänger | Verschlüsselung | Wer kann mitlesen? |
+|---|---|---|
+| **Einzelnes Board** | mit dem Schlüsselpaar der Boards (Curve25519, AES-CCM) | nur das Zielboard, andere Boards leiten nur weiter |
+| **An alle** | mit dem Schlüssel des Hauptkanals | jeder mit diesem Schlüssel; der Standardschlüssel ist öffentlich bekannt |
+
+- Neu installiert steht der Empfänger auf „An alle“. Für private Nachrichten das andere Board auswählen.
+- Direktnachrichten gehen nie ersatzweise mit dem Kanalschlüssel raus: Kennt das Board den Schlüssel des Ziels nicht, sendet es nicht. Das gilt für die Firmware 2.7.26 ohne Amateurfunk-Modus.
+- Sichtbar bleiben Absender- und Zielnummer sowie Zeitpunkt und Länge einer Nachricht.
+- Der Schutz gilt für die Funkstrecke von Board zu Board. Auf den Handys und den Boards liegt der Text im Klartext vor.
+
 ## Grenzen
 
 - **Kein Echtzeitgespräch:** Erkennung, Funk und Vorlesen brauchen zusammen einige Sekunden.
 - **Höchstens 200 Byte pro Paket** (Umlaute zählen doppelt), Pakete im Abstand von 2,5 s.
-- **„An alle“ nutzt den Hauptkanal.** Mit Meshtastics Standardschlüssel kann dort jeder mitlesen. Für Privates einen eigenen Schlüssel einrichten.
+- **„An alle“ ist mit dem Standardschlüssel nicht privat,** siehe [Verschlüsselung](#verschlüsselung).
 - Der Nachrichtenverlauf wird nicht gespeichert.
 - Oberfläche und Erkennung gibt es nur auf Deutsch.
 
