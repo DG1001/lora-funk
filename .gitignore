@@ -1,0 +1,8 @@
+# Flash-Sicherungen können Schlüssel und WLAN-Zugangsdaten enthalten: nie veröffentlichen
+/backup/
+# Selbst gebaute Meshtastic-Firmware, siehe README
+/firmware/
+*.apk
+*.bin
+# Wird beim Build geladen
+/android/app/src/main/assets/model-de/
