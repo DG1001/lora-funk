@@ -108,3 +108,7 @@ Fürs Vorlesen muss eine deutsche Offline-Stimme installiert sein (Einstellungen
 ## Fremde Bestandteile
 
 Meshtastic-Firmware (GPL-3.0) sowie Vosk und das deutsche Modell (Apache-2.0) sind nicht im Repo enthalten, sondern werden getrennt geladen. Dieses Projekt gehört nicht zu Meshtastic und wird von dort nicht unterstützt.
+
+## Lizenz
+
+MIT, siehe [LICENSE](LICENSE). Die fremden Bestandteile behalten ihre eigenen Lizenzen.

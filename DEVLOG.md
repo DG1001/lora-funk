@@ -38,4 +38,3 @@
 
 - Reichweite draußen messen, `LongFast` mit schnelleren Einstellungen vergleichen
 - Eigener verschlüsselter Kanal für „An alle“
-- Lizenz für dieses Repo festlegen
