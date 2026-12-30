@@ -32,9 +32,12 @@
 - **Pausen:** Bisher endete die Erkennung bei Sprechpausen und wurde neu gestartet, dabei konnten Wörter verloren gehen. Jetzt nimmt die App selbst durchgehend auf und reicht den Ton weiter (`EXTRA_AUDIO_SOURCE` mit `EXTRA_SEGMENTED_SESSION`, ab Android 13). Kann ein Handy das nicht, gilt wieder das alte Verfahren.
 - **Erst prüfen:** Erkannter Text kommt auf Wunsch zuerst ins Eingabefeld.
 - Das Vosk-Modell wird beim Build geladen statt eingecheckt.
-- Gebaut und mit Unit-Tests geprüft, der Sprechtest mit Pausen auf den Handys steht noch aus.
+- Gebaut und mit Unit-Tests geprüft, der Test auf den Handys steht noch aus (siehe „Offen“).
 
 ### Offen
 
+- Sprechen mit Pausen auf echten Handys testen (0.3)
+- „Erst prüfen“ auf echten Handys testen (0.3)
+- APK als GitHub-Release anbieten, sobald beide Tests bestanden sind
 - Reichweite draußen messen, `LongFast` mit schnelleren Einstellungen vergleichen
 - Eigener verschlüsselter Kanal für „An alle“

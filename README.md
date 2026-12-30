@@ -8,7 +8,7 @@ Sprache → Text (Handy A) → Bluetooth → Heltec A ~~ LoRa ~~ Heltec B → Bl
 
 Über Funk geht nur Text, keine Tonaufnahme. Auf den Boards läuft [Meshtastic](https://meshtastic.org), die App in diesem Repo übernimmt Spracherkennung, Versand und Vorlesen.
 
-**Status:** Testprojekt. Funktioniert mit zwei Boards und zwei Handys in beide Richtungen. Reichweite ist noch nicht gemessen.
+**Status:** Testprojekt. Funktioniert mit zwei Boards und zwei Handys in beide Richtungen. Reichweite ist noch nicht gemessen. Die Neuerungen aus 0.3 (durchgehende Aufnahme, „Erst prüfen“) sind auf Handys noch nicht erprobt, offene Punkte stehen im [DEVLOG](DEVLOG.md#offen).
 
 > **Nicht für Notfälle gedacht.** Reichweite und Zustellung sind nicht garantiert. Im Notfall 112 wählen.
 
@@ -27,7 +27,7 @@ Sprache → Text (Handy A) → Bluetooth → Heltec A ~~ LoRa ~~ Heltec B → Bl
 | | |
 |---|---|
 | Boards | 2 × Heltec WiFi LoRa 32 mit OLED, ESP32-D0WDQ6, 4 MB Flash, 433 MHz |
-| Handys | Android 8 oder neuer mit Bluetooth LE, getestet mit Android 13 und 17 |
+| Handys | Android 8 oder neuer mit Bluetooth LE, Version 0.2 getestet mit Android 13 und 17 |
 
 Andere Boards mit aktueller Meshtastic-Firmware sollten auch gehen, getestet ist das nicht.
 
